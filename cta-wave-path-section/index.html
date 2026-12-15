@@ -92,23 +92,19 @@
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
-        <clipPath id="clip0_3501_1769">
+        <clipPath id="wave-card-svg-clip">
           <rect width="519" height="456" fill="white" />
         </clipPath>
-
-        <!-- Repeating 1px vertical bar patterns every 18px starting at x=6 -->
-        <pattern id="lines-pattern-0" patternUnits="userSpaceOnUse" x="6" y="0" width="18" height="10">
+        <pattern id="wave-card-lines-pattern-0" patternUnits="userSpaceOnUse" x="6" y="0" width="18" height="10">
           <rect x="0" y="0" width="1" height="10" fill="#3D8956" />
         </pattern>
-        <pattern id="lines-pattern-1" patternUnits="userSpaceOnUse" x="6" y="0" width="18" height="10">
+        <pattern id="wave-card-lines-pattern-1" patternUnits="userSpaceOnUse" x="6" y="0" width="18" height="10">
           <rect x="0" y="0" width="1" height="10" fill="#58B075" />
         </pattern>
-        <pattern id="lines-pattern-2" patternUnits="userSpaceOnUse" x="6" y="0" width="18" height="10">
+        <pattern id="wave-card-lines-pattern-2" patternUnits="userSpaceOnUse" x="6" y="0" width="18" height="10">
           <rect x="0" y="0" width="1" height="10" fill="#17443B" />
         </pattern>
-
-        <!-- Band 0: Top dark-green bars (#3D8956), clipped below wave-path-0 and carved out above wave-path-1 -->
-        <mask id="band-mask-0" maskUnits="userSpaceOnUse" x="0" y="0" width="519" height="456">
+        <mask id="wave-card-band-mask-0" maskUnits="userSpaceOnUse" x="0" y="0" width="519" height="456">
           <path
             data-wave-path="0"
             d="M 72 200.5 C -9.5 200.5 -46 163.5 -46 163.5 V 429 H 824 V 155.5 C 723.5 155.51 705 130 608.5 130 C 512 130 493 198.5 415 198.5 C 337 198.5 329 142 254.5 142 C 201.5 142 153.5 200.5 72 200.5 Z"
@@ -120,9 +116,7 @@
             fill="black"
           />
         </mask>
-
-        <!-- Band 1: Middle bright-green bars (#58B075), clipped below wave-path-1 and carved out above wave-path-2 -->
-        <mask id="band-mask-1" maskUnits="userSpaceOnUse" x="0" y="0" width="519" height="456">
+        <mask id="wave-card-band-mask-1" maskUnits="userSpaceOnUse" x="0" y="0" width="519" height="456">
           <path
             data-wave-path="1"
             d="M -192.209 310.5 C -300.501 310.5 -349 273.5 -349 273.5 V 539 H 807 V 265.5 C 673.462 265.51 648.88 220 520.657 220 C 392.434 220 367.188 280 263.547 280 C 159.906 280 149.276 232 50.285 232 C -20.1379 232 -83.9172 310.5 -192.209 310.5 Z"
@@ -134,9 +128,7 @@
             fill="black"
           />
         </mask>
-
-        <!-- Band 2: Bottom teal-green bars (#17443B), clipped below wave-path-2 -->
-        <clipPath id="mask2_3501_1769" clipPathUnits="userSpaceOnUse">
+        <clipPath id="wave-card-band-clip-0" clipPathUnits="userSpaceOnUse">
           <path
             data-wave-path="2"
             d="M 65.6805 403.5 C -21.8149 403.5 -61 366.5 -61 366.5 V 632 H 873 V 358.5 C 765.107 358.51 745.246 313 641.647 313 C 538.048 313 517.651 403.5 433.913 403.5 C 350.175 403.5 341.586 325 261.606 325 C 174.647 325 153.176 403.5 65.6805 403.5 Z"
@@ -144,10 +136,10 @@
         </clipPath>
       </defs>
 
-      <g clip-path="url(#clip0_3501_1769)">
-        <rect x="0" y="100" width="519" height="356" fill="url(#lines-pattern-0)" mask="url(#band-mask-0)" />
-        <rect x="0" y="175" width="519" height="356" fill="url(#lines-pattern-1)" mask="url(#band-mask-1)" />
-        <rect x="0" y="197" width="519" height="329" fill="url(#lines-pattern-2)" clip-path="url(#mask2_3501_1769)" />
+      <g clip-path="url(#wave-card-svg-clip)">
+        <rect x="0" y="100" width="519" height="356" fill="url(#wave-card-lines-pattern-0)" mask="url(#wave-card-band-mask-0)" />
+        <rect x="0" y="175" width="519" height="356" fill="url(#wave-card-lines-pattern-1)" mask="url(#wave-card-band-mask-1)" />
+        <rect x="0" y="197" width="519" height="329" fill="url(#wave-card-lines-pattern-2)" clip-path="url(#wave-card-band-clip-0)" />
       </g>
     </svg>
   </div>
