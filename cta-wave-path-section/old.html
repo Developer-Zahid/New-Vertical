@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive GSAP Wave Mask Card</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Load GSAP 3.14.1 Core & MorphSVGPlugin from cdnjs (matching versions) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.1/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.1/MorphSVGPlugin.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .wave-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 1160px;
+      min-height: 456px;
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: #01270D;
+      box-shadow: 0 24px 48px -12px rgba(1, 39, 13, 0.35);
+      transition: box-shadow 0.35s ease;
+    }
+
+    .wave-card:has(.wave-cta:hover),
+    .wave-card:has(.wave-cta:focus-visible) {
+      box-shadow: 0 32px 64px -12px rgba(1, 39, 13, 0.5);
+    }
+
+    .wave-cta:focus-visible {
+      outline: 3px solid #A7F3D0;
+      outline-offset: 4px;
+    }
+
+    .wave-card__bg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: auto;
+      height: 100%;
+      aspect-ratio: 519 / 456;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-4 sm:p-8 gap-6">
+
+  <!-- Card Container (Static on card hover; animates on CTA button hover/focus-visible) -->
+  <div id="wave-card" class="wave-card">
+    
+    <!-- Foreground Content -->
+    <div class="relative z-10 p-8 sm:p-14 max-w-xl flex flex-col gap-4">
+      <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs font-medium tracking-wide uppercase">
+        <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400 transition-transform duration-300"></span>
+        <span id="status-label">Before State (Idle)</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+        Morphing SVG Wave Masks
+      </h1>
+
+      <p class="text-emerald-100/80 text-base sm:text-lg leading-relaxed">
+        Hover or keyboard-focus (<code class="text-emerald-300">:focus-visible</code>) the button below to smoothly morph all three layered SVG wave paths into their elevated state.
+      </p>
+
+      <div class="pt-2">
+        <a
+          href="#explore"
+          id="wave-cta"
+          class="wave-cta group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 text-emerald-950 font-semibold text-sm transition-all duration-200 hover:bg-emerald-400 focus-visible:bg-emerald-400"
+        >
+          <span>Hover or Focus Button</span>
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Decorative Animated SVG Background -->
+    <!-- Decorative Animated SVG Background (Right-Aligned 519x456 Frame) -->
+    <svg
+      class="wave-card__bg"
+      aria-hidden="true"
+      width="519"
+      height="456"
+      viewBox="0 0 519 456"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <clipPath id="clip0_3501_1769">
+          <rect width="519" height="456" fill="white" />
+        </clipPath>
+
+        <!-- Band 0: Top dark-green bars (#3D8956), clipped below wave-path-0 and carved out above wave-path-1 -->
+        <mask id="band-mask-0" maskUnits="userSpaceOnUse" x="0" y="0" width="519" height="456">
+          <path
+            id="wave-path-0"
+            d="M 72 200.5 C -9.5 200.5 -46 163.5 -46 163.5 V 429 H 824 V 155.5 C 723.5 155.51 705 130 608.5 130 C 512 130 493 198.5 415 198.5 C 337 198.5 329 142 254.5 142 C 201.5 142 153.5 200.5 72 200.5 Z"
+            fill="white"
+          />
+          <path
+            id="wave-cutout-1"
+            d="M -192.209 310.5 C -300.501 310.5 -349 273.5 -349 273.5 V 539 H 807 V 265.5 C 673.462 265.51 648.88 220 520.657 220 C 392.434 220 367.188 280 263.547 280 C 159.906 280 149.276 232 50.285 232 C -20.1379 232 -83.9172 310.5 -192.209 310.5 Z"
+            fill="black"
+          />
+        </mask>
+
+        <!-- Band 1: Middle bright-green bars (#58B075), clipped below wave-path-1 and carved out above wave-path-2 -->
+        <mask id="band-mask-1" maskUnits="userSpaceOnUse" x="0" y="0" width="519" height="456">
+          <path
+            id="wave-path-1"
+            d="M -192.209 310.5 C -300.501 310.5 -349 273.5 -349 273.5 V 539 H 807 V 265.5 C 673.462 265.51 648.88 220 520.657 220 C 392.434 220 367.188 280 263.547 280 C 159.906 280 149.276 232 50.285 232 C -20.1379 232 -83.9172 310.5 -192.209 310.5 Z"
+            fill="white"
+          />
+          <path
+            id="wave-cutout-2"
+            d="M 65.6805 403.5 C -21.8149 403.5 -61 366.5 -61 366.5 V 632 H 873 V 358.5 C 765.107 358.51 745.246 313 641.647 313 C 538.048 313 517.651 403.5 433.913 403.5 C 350.175 403.5 341.586 325 261.606 325 C 174.647 325 153.176 403.5 65.6805 403.5 Z"
+            fill="black"
+          />
+        </mask>
+
+        <!-- Band 2: Bottom teal-green bars (#17443B), clipped below wave-path-2 -->
+        <clipPath id="mask2_3501_1769" clipPathUnits="userSpaceOnUse">
+          <path
+            id="wave-path-2"
+            d="M 65.6805 403.5 C -21.8149 403.5 -61 366.5 -61 366.5 V 632 H 873 V 358.5 C 765.107 358.51 745.246 313 641.647 313 C 538.048 313 517.651 403.5 433.913 403.5 C 350.175 403.5 341.586 325 261.606 325 C 174.647 325 153.176 403.5 65.6805 403.5 Z"
+          />
+        </clipPath>
+      </defs>
+
+      <g clip-path="url(#clip0_3501_1769)">
+        <g id="mask-group-0" mask="url(#band-mask-0)">
+          <rect x="6" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="456" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="24" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="474" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="42" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="492" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="60" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="510" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="78" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="96" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="114" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="132" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="150" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="168" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="186" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="204" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="222" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="240" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="258" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="276" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="294" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="312" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="330" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="348" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="366" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="384" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="402" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="420" y="100" width="1" height="356" fill="#3D8956" />
+          <rect x="438" y="100" width="1" height="356" fill="#3D8956" />
+        </g>
+
+        <g id="mask-group-1" mask="url(#band-mask-1)">
+          <rect x="6" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="456" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="24" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="474" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="42" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="492" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="60" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="510" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="78" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="96" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="114" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="132" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="150" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="168" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="186" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="204" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="222" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="240" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="258" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="276" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="294" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="312" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="330" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="348" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="366" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="384" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="402" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="420" y="175" width="1" height="356" fill="#58B075" />
+          <rect x="438" y="175" width="1" height="356" fill="#58B075" />
+        </g>
+
+        <g id="mask-group-2" clip-path="url(#mask2_3501_1769)">
+          <rect x="6" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="456" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="24" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="474" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="42" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="492" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="60" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="510" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="78" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="96" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="114" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="132" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="150" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="168" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="186" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="204" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="222" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="240" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="258" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="276" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="294" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="312" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="330" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="348" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="366" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="384" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="402" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="420" y="197" width="1" height="329" fill="#17443B" />
+          <rect x="438" y="197" width="1" height="329" fill="#17443B" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Interactive Testing Controls for Touch / Manual Inspection -->
+  <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-400">
+    <button
+      type="button"
+      id="toggle-btn"
+      class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium border border-slate-700 transition-colors cursor-pointer"
+    >
+      Toggle Button Hover State
+    </button>
+    <span class="hidden sm:inline">•</span>
+    <span>Triggers on CTA button <code class="text-emerald-400">:hover</code> and <code class="text-emerald-400">:focus-visible</code>.</span>
+  </div>
+
+  <script>
+    (function ctaWavePathInteraction(){
+      gsap.registerPlugin(MorphSVGPlugin);
+  
+      const afterPaths = {
+        wave0:
+          "M 72 200.5 C -9.5 200.5 -46 163.5 -46 163.5 V 429 H 824 V 155.5 C 723.5 155.51 705 102 608.5 102 C 512 102 493 198.5 415 198.5 C 337 198.5 329 114 254.5 114 C 201.5 114 153.5 200.5 72 200.5 Z",
+        wave1:
+          "M -211 175.5 C -319.292 175.5 -349 273.5 -349 273.5 V 539 H 807 V 67 C 497 67 582.908 289.5 460 289.5 C 337.092 289.5 336.547 189 259.5 189 C 182.453 189 162.991 289.5 64 289.5 C -6.42297 289.5 -102.708 175.5 -211 175.5 Z",
+        wave2:
+          "M 73.585 374 C -13.9104 374 -61 295 -61 295 V 632 H 873 V 358.5 C 765.107 358.51 745.246 275.5 641.647 275.5 C 538.048 275.5 519.738 374 436 374 C 352.262 374 341.586 275.5 261.606 275.5 C 174.647 275.5 161.08 374 73.585 374 Z",
+      };
+  
+      const ctaBtn = document.getElementById("wave-cta");
+  
+      let isHovered = false;
+  
+      const ctaWavePathInteractionTimeline = gsap.timeline({
+        paused: true,
+        defaults: { duration: 0.65, ease: "power3.out" },
+      });
+  
+      ctaWavePathInteractionTimeline.to(["#wave-path-1", "#wave-cutout-1"], { morphSVG: afterPaths.wave1 }, 0)
+        .to("#wave-path-0", { morphSVG: afterPaths.wave0 }, 0.04)
+        .to(["#wave-path-2", "#wave-cutout-2"], { morphSVG: afterPaths.wave2 }, 0.08);
+  
+      function setWaveState(active) {
+        active ? ctaWavePathInteractionTimeline.play() : ctaWavePathInteractionTimeline.reverse();
+      }
+  
+      ctaBtn.addEventListener("mouseenter", () => {
+        isHovered = true;
+        setWaveState(true);
+      });
+  
+      ctaBtn.addEventListener("mouseleave", () => {
+        isHovered = false;
+        if (!ctaBtn.matches(":focus-visible")) setWaveState(false);
+      });
+  
+      ctaBtn.addEventListener("focus", () => {
+        if (ctaBtn.matches(":focus-visible")) setWaveState(true);
+      });
+  
+      ctaBtn.addEventListener("blur", () => {
+        if (!isHovered) setWaveState(false);
+      });
+    })()
+  </script>
+</body>
+</html>
